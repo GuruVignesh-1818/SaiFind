@@ -1,0 +1,22 @@
+# Node.js dependencies
+node_modules/
+
+# Secret environment variables
+.env
+.env.*
+!.env.example
+
+# Uploaded user photos
+public/uploads/*
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.postman/
+postman/

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Activity — SaiFind</title>
+
+    <link rel="stylesheet" href="activity.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            sai<span>find.</span>
+        </a>
+
+        <a href="/" class="back-btn">
+            Back to home ↗
+        </a>
+
+    </nav>
+
+    <!-- Main activity page -->
+
+    <main class="container">
+
+        <header class="heading">
+
+            <p class="eyebrow">
+                YOUR CAMPUS. YOUR ACTIVITY.
+            </p>
+
+            <h1>My activity<span>.</span></h1>
+
+            <p id="welcomeMessage">
+                Manage your claims and recover your belongings.
+            </p>
+
+        </header>
+
+        <!-- Claim statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h2 id="totalClaims">0</h2>
+                <p>My claims</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="pendingClaims">0</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="approvedClaims">0</h2>
+                <p>Approved</p>
+            </div>
+
+        </section>
+
+        <!-- Activity tabs -->
+
+        <section class="tabs">
+
+            <button class="tab active" data-tab="my">
+                My claims
+            </button>
+
+            <button class="tab" data-tab="received">
+                Received claims
+            </button>
+
+        </section>
+
+        <!-- Display claims from MongoDB -->
+
+        <section id="activityList" class="activity-list">
+
+            <p>Loading your activity...</p>
+
+        </section>
+
+        <p id="activityMessage" role="status"></p>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>Lost. Found. Reunited.</p>
+
+        <small>
+            SaiFind · Sai University · 2026
+        </small>
+
+    </footer>
+
+    <!-- Connect JavaScript -->
+
+    <script src="activity.js" defer></script>
+
+</body>
+
+</html>

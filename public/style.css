@@ -1,0 +1,802 @@
+/* =========================================
+   1. THEME VARIABLES
+   Store reusable colours in one place
+========================================= */
+
+:root {
+    --background: #08090c;
+    --surface: #12141a;
+    --text: #f5f5f7;
+    --muted: #9699a5;
+    --accent: #a5baff;
+    --border: rgba(255, 255, 255, 0.10);
+    --glass: rgba(8, 9, 12, 0.75);
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Colours used when light mode is enabled */
+
+body.light-mode {
+    --background: #f5f5f7;
+    --surface: #ffffff;
+    --text: #17171b;
+    --muted: #666974;
+    --accent: #345bc2;
+    --border: rgba(0, 0, 0, 0.10);
+    --glass: rgba(245, 245, 247, 0.80);
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   2. GLOBAL STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+    transition: background 0.4s ease,
+        color 0.4s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   3. FROSTED GLASS NAVIGATION
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 7%;
+
+    background: var(--glass);
+
+    /* Creates the frosted glass effect */
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+
+/* =========================================
+   4. PREMIUM BUTTONS
+========================================= */
+
+.primary-btn,
+.secondary-btn,
+.theme-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50px;
+    padding: 13px 24px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.primary-btn {
+    background: #dce5ff;
+    color: #14213d;
+    border: 1px solid transparent;
+}
+
+.secondary-btn,
+.theme-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.theme-btn {
+    padding: 10px 15px;
+    font-size: 18px;
+}
+
+/* Smooth hover animation */
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.theme-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================
+   5. CINEMATIC HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 620px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.glow {
+    position: absolute;
+    z-index: -1;
+
+    width: 700px;
+    height: 700px;
+    max-width: 100%;
+
+    top: -150px;
+    left: 50%;
+
+    background: radial-gradient(circle,
+            rgba(85, 115, 255, 0.24),
+            transparent 70%);
+
+    animation: breathe 7s ease-in-out infinite alternate;
+}
+
+.hero-content {
+    animation: fadeUp 1.2s ease both;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 100px);
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.065em;
+}
+
+.hero h1 span {
+
+    /* Gradient text effect */
+
+    background: linear-gradient(100deg,
+            #819dff,
+            #b19ae8,
+            #819dff);
+
+    background-size: 200%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    animation: gradientMove 6s linear infinite;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   6. STATISTICS BENTO GRID
+========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+    max-width: 1100px;
+    margin: 0 auto 100px;
+    padding: 0 20px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 35px 15px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    transition: transform 0.4s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h2 {
+    font-size: 45px;
+    letter-spacing: -2px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   7. EXPLORE SECTION AND FILTERS
+========================================= */
+
+.explore-section,
+.about-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 30px 100px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: -2px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 18px 22px;
+    margin-top: 30px;
+
+    color: var(--text);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.filters,
+.extra-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+    color: var(--muted);
+
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+    background: #dce5ff;
+    color: #14213d;
+}
+
+select {
+    padding: 11px 16px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   8. LOST AND FOUND ITEM CARDS
+========================================= */
+
+.item-grid {
+    display: grid;
+
+    /* Automatically adjusts columns to screen width */
+
+    grid-template-columns: repeat(auto-fit,
+            minmax(min(100%, 260px), 1fr));
+
+    gap: 20px;
+}
+
+.item-card {
+    padding: 15px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    animation: fadeUp 0.6s ease both;
+
+    transition: transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px var(--shadow);
+    border-color: var(--accent);
+}
+
+.item-image {
+    height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(ellipse,
+            rgba(100, 130, 220, 0.23),
+            rgba(100, 130, 220, 0.04));
+
+    border-radius: 18px;
+    font-size: 75px;
+
+    overflow: hidden;
+}
+
+.item-image span {
+    transition: transform 0.5s ease;
+}
+
+.item-card:hover .item-image span {
+    transform: scale(1.15);
+}
+
+.status {
+    display: inline-block;
+
+    margin-top: 15px;
+    padding: 6px 12px;
+
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status.lost {
+    background: rgba(255, 160, 60, 0.13);
+    color: #c77c24;
+}
+
+.status.found {
+    background: rgba(45, 190, 130, 0.13);
+    color: #279c72;
+}
+
+.item-card h3 {
+    margin: 12px 0 7px;
+    font-size: 21px;
+}
+
+.item-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.details-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--text);
+
+    transition: background 0.3s;
+}
+
+.details-btn:hover {
+    background: var(--border);
+}
+
+.empty-message {
+    padding: 40px;
+    color: var(--muted);
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   9. HOW IT WORKS SECTION
+========================================= */
+
+.about-section {
+    text-align: center;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    padding: 40px 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    text-align: left;
+}
+
+.feature-number {
+    color: var(--accent);
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.feature-card h3 {
+    font-size: 27px;
+    margin: 20px 0 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   10. POPUP DIALOG AND NOTIFICATIONS
+========================================= */
+
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(450px, 90%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 30px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 25px;
+}
+
+dialog[open] {
+    animation: fadeUp 0.3s ease both;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+}
+
+dialog h2 {
+    margin: 15px 0;
+}
+
+dialog p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+dialog .primary-btn {
+    margin-top: 15px;
+}
+
+.close-btn {
+    float: right;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    font-size: 28px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 200;
+
+    max-width: min(350px, calc(100% - 50px));
+    padding: 18px 25px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+
+    transition: opacity 0.4s,
+        transform 0.4s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+footer small {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   12. ANIMATIONS
+========================================= */
+
+/* Fade and move upward */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated gradient text */
+
+@keyframes gradientMove {
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 200%;
+    }
+}
+
+/* Slowly moving background glow */
+
+@keyframes breathe {
+    from {
+        transform: translateX(-50%) scale(1);
+    }
+
+    to {
+        transform: translateX(-50%) scale(1.3);
+    }
+}
+
+/* Scroll reveal effect */
+
+.reveal.pending {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition: opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   13. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .hero {
+        min-height: 530px;
+        padding: 70px 15px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .stat-card {
+        padding: 25px 8px;
+    }
+
+    .stat-card h2 {
+        font-size: 30px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-section,
+    .about-section {
+        padding: 30px 20px 70px;
+    }
+}
+
+
+/* Respect users who prefer less animation */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal.pending {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================
+   FOUR STATISTICS CARDS
+   ========================================= */
+
+.stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#reunitedCount {
+    color: #22c55e;
+}
+
+/* Tablet and mobile responsive design */
+
+@media (max-width: 768px) {
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+}

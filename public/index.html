@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Configure character encoding and mobile responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website title shown in the browser tab -->
+    <title>SaiFind — Find What Matters</title>
+
+    <!-- Connect our CSS design file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">sai<span>find.</span></a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#explore">Explore</a>
+            <a href="#about">About</a>
+            <a href="/activity.html">My Activity</a>
+        </div>
+
+        <div class="nav-actions">
+
+            <!-- Light and dark mode button -->
+            <button id="themeBtn" class="theme-btn" aria-label="Switch colour theme">
+                ☀
+            </button>
+
+            <button id="loginBtn" class="primary-btn">
+                Sign in
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <header class="hero" id="home">
+
+        <div class="glow" aria-hidden="true"></div>
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                DESIGNED FOR YOUR CAMPUS
+            </div>
+
+            <h1>
+                Lost doesn't mean<br>
+                <span>gone forever.</span>
+            </h1>
+
+            <p>
+                Find what matters. Return what belongs.
+                <br>
+                One campus. One connected community.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" id="reportBtn">
+                    Report an item ↗
+                </button>
+
+                <a href="#explore" class="secondary-btn">
+                    Explore items ↓
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <section class="stats reveal" aria-label="Item statistics">
+
+        <div class="stat-card">
+            <h2 id="totalCount">0</h2>
+            <p>Total reports</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="lostCount">0</h2>
+            <p>Lost items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="foundCount">0</h2>
+            <p>Found items</p>
+        </div>
+        <!-- Successfully recovered items -->
+        <!-- Return ayina items count -->
+
+        <div class="stat-card">
+
+            <h2 id="reunitedCount">0</h2>
+
+            <p>Reunited</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= EXPLORE ITEMS ================= -->
+
+    <main>
+
+        <section class="explore-section reveal" id="explore">
+
+            <div class="section-heading">
+
+                <div class="eyebrow">CAMPUS COMMUNITY</div>
+
+                <h2>Recently reported.</h2>
+
+                <p>Something familiar? It might belong to you.</p>
+
+            </div>
+
+            <!-- Search input -->
+            <input type="search" id="searchInput" class="search-input" placeholder="Search items or campus locations..."
+                aria-label="Search items">
+
+            <!-- Filter buttons -->
+            <div class="filters">
+
+                <button class="filter-btn active" data-filter="All">
+                    All items
+                </button>
+
+                <button class="filter-btn" data-filter="Lost">
+                    Lost
+                </button>
+
+                <button class="filter-btn" data-filter="Found">
+                    Found
+                </button>
+
+            </div>
+
+            <div class="extra-filters">
+
+                <select id="categoryFilter" aria-label="Category">
+                    <option value="All">All categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Personal">Personal items</option>
+                </select>
+
+                <select id="locationFilter" aria-label="Location">
+                    <option value="All">All locations</option>
+                </select>
+
+                <select id="sortFilter" aria-label="Sort by date">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+
+            </div>
+
+            <!-- JavaScript dynamically creates item cards here -->
+            <div class="item-grid" id="itemGrid"></div>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="about-section reveal" id="about">
+
+            <div class="eyebrow">SIMPLE BY DESIGN</div>
+
+            <h2>Lost. Found. Reunited.</h2>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <span class="feature-number">01</span>
+                    <h3>Report.</h3>
+                    <p>Tell the campus what you lost or found.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-number">02</span>
+                    <h3>Discover.</h3>
+                    <p>Explore listings and find matching items.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-number">03</span>
+                    <h3>Reconnect.</h3>
+                    <p>Submit a claim and recover your belongings.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= ITEM DETAILS DIALOG ================= -->
+
+    <dialog id="itemDialog">
+
+        <button id="closeDialog" class="close-btn" aria-label="Close item details">
+            ×
+        </button>
+
+        <div id="dialogContent"></div>
+
+        <button id="claimBtn" class="primary-btn">
+            Submit a claim
+        </button>
+
+    </dialog>
+
+
+    <!-- Notification message -->
+    <div id="toast" class="toast" role="status"></div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <a href="#" class="logo">sai<span>find.</span></a>
+
+        <p>Built for a more connected campus.</p>
+
+        <small>
+            SaiFind · Sai University · Web Technology Project 2026
+        </small>
+
+    </footer>
+
+
+    <!-- Connect our JavaScript file -->
+    <script src="/script.js?v=2" type="module"></script>
+
+</body>
+
+</html>
